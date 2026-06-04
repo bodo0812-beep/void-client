@@ -8,9 +8,12 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    # هذه الخطوة تجعل المترجم (cl.exe) متاحاً للاستخدام
+    - uses: ilammy/msvc-dev-cmd@v1
+
     - name: Compile
-      run: |
-        cl /LD /std:c++17 /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp /I. /I./Libs /link Libs/minhook/minhook.lib /EHsc
+      # هذا الأمر يجمع ملفات الكود ويربط مكتبة minhook الموجودة في مجلد Libs
+      run: cl /LD /std:c++17 /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp /I. /I./Libs /link Libs/minhook/minhook.lib /EHsc
       
     - name: Upload DLL
       uses: actions/upload-artifact@v4
