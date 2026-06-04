@@ -12,8 +12,8 @@ jobs:
       uses: ilammy/msvc-dev-cmd@v1
 
     - name: Compile
-      # هذا الأمر يقوم بجمع كل ملفات الـ cpp من المجلدات المختلفة وترجمتها
-      run: cl /LD /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp /I. /EHsc
+      # هذا الأمر يجمع كل ملفات الـ cpp في مشروعك ومكتبة minhook
+      run: cl /LD /std:c++17 /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp minhook/*.cpp /I. /EHsc
 
     - name: Upload DLL
       uses: actions/upload-artifact@v4
