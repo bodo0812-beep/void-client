@@ -1,0 +1,22 @@
+name: Build DLL
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup MSVC
+      uses: ilammy/msvc-dev-cmd@v1
+
+    - name: Compile
+      # هذا الأمر يقوم بتجميع ملفات الـ cpp من المجلد الرئيسي ومن المجلدات الفرعية
+      run: cl /LD /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp /I. /EHsc
+
+    - name: Upload DLL
+      uses: actions/upload-artifact@v3
+      with:
+        name: VoidClient
+        path: VoidClient.dll
