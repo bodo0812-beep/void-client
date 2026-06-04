@@ -8,13 +8,10 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Setup MSVC
-      uses: ilammy/msvc-dev-cmd@v1
-
     - name: Compile
-      # هذا الأمر يجمع كل ملفات الـ cpp في مشروعك ومكتبة minhook
-      run: cl /LD /std:c++17 /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp minhook/*.cpp /I. /EHsc
-
+      run: |
+        cl /LD /std:c++17 /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp /I. /I./Libs /link Libs/minhook/minhook.lib /EHsc
+      
     - name: Upload DLL
       uses: actions/upload-artifact@v4
       with:
