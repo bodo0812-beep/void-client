@@ -6,17 +6,17 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
     - name: Setup MSVC
       uses: ilammy/msvc-dev-cmd@v1
 
     - name: Compile
-      # هذا الأمر يقوم بتجميع ملفات الـ cpp من المجلد الرئيسي ومن المجلدات الفرعية
+      # هذا الأمر يقوم بجمع كل ملفات الـ cpp من المجلدات المختلفة وترجمتها
       run: cl /LD /Fe:VoidClient.dll *.cpp modules/*.cpp sdk/*.cpp utils/*.cpp /I. /EHsc
 
     - name: Upload DLL
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: VoidClient
         path: VoidClient.dll
